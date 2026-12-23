@@ -7,6 +7,15 @@
 This repo does not include all assets necessary for compiling the game.
 A prior copy of the game is required to extract the assets.
 
+## The Fix:
+I literally just changed the line:
+"// file: Core/Expression.h
+#include <memory>" to 
+"// file: Core/Expression.h
+#include <cstdint>
+#include <memory>"
+in "tools/armips.cpp"
+
 ## Building native executables
 
 ### Linux
