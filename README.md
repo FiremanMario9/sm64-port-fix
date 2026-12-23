@@ -7,15 +7,28 @@
 This repo does not include all assets necessary for compiling the game.
 A prior copy of the game is required to extract the assets.
 
-## The Fix:
-I literally just changed the line:
-"// file: Core/Expression.h
-#include <memory>" to 
-"// file: Core/Expression.h
-#include <cstdint>
-#include <memory>"
-in "tools/armips.cpp"
+## The Fix
 
+The original build failed because `armips.cpp` was missing the `<cstdint>` header.
+
+In `tools/armips.cpp`, find the following section:
+
+```cpp
+// file: Core/Expression.h
+#include <memory>
+```
+
+Change it to:
+
+```cpp
+// file: Core/Expression.h
+#include <cstdint>
+#include <memory>
+```
+
+This adds the standard integer type definitions required by the code, including `int64_t` and `uint32_t`.
+
+This fix is based on the change proposed in [upstream PR #55](https://github.com/sm64-port/sm64-port/pull/55).
 ## Building native executables
 
 ### Linux
