@@ -58,6 +58,8 @@ SOFTWARE.
 
 #include <sstream>
 #include <iomanip>
+// file: Core/Expression.h
+#include <cstdint>
 #include <memory>
 
 #define formatString tfm::format
